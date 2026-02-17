@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person 💕</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --pink-soft: #FFE5EC;
+            --pink-medium: #FFB8D1;
+            --pink-deep: #FF8FB1;
+            --purple-soft: #E8D5FF;
+            --purple-medium: #C5A3E0;
+            --dark-purple: #6B4D6E;
+            --white: #FFFFFF;
+            --shadow-soft: rgba(255, 184, 209, 0.3);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2D1B2E 0%, #4A2D4E 50%, #2D1B2E 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Hearts Background */
+        .heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: floatUp 8s ease-in infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(var(--drift)) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Envelope Landing Page */
+        .envelope-container {
+            position: relative;
+            z-index: 10;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .envelope {
+            width: 450px;
+            height: 350px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.4s ease;
+        }
+
+        .envelope:hover {
+            transform: scale(1.03);
+        }
+
+        .envelope:hover .envelope-flap {
+            transform: rotateX(-5deg);
+        }
+
+        .envelope-back {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #6B4D6E 0%, #8B6F8E 50%, #6B4D6E 100%);
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .envelope-back::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #7B5D7E 0%, #9B7D9E 100%);
+            border-radius: 20px;
+            transform-origin: top center;
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .envelope.opening .envelope-flap {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            pointer-events: none;
+            padding: 40px;
+            width: 90%;
+        }
+
+        .envelope-text .small-text {
+            font-size: 11px;
+            font-weight: 400;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #D4AF7A;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .envelope-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+            color: white;
+        }
+
+        .envelope-text .subtitle {
+            font-size: 13px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 20px;
+        }
+
+        .open-button {
+            margin-top: 25px;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #FF6B9D 0%, #FF8FB1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .open-button span {
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .hint-text {
+            margin-top: 15px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Main Valentine Card */
+        .valentine-card {
+            display: none;
+            position: relative;
+            z-index: 10;
+            max-width: 600px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(30px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 100px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            animation: cardFadeIn 1s ease-out;
+        }
+
+        @keyframes cardFadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .card-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .card-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 600;
+            color: #FFB8D1;
+            margin-bottom: 12px;
+            text-shadow: 0 2px 20px rgba(255, 143, 177, 0.4);
+        }
+
+        .card-header p {
+            font-size: 16px;
+            color: #E8D5FF;
+            font-weight: 300;
+        }
+
+        /* Scrapbook Photos */
+        .photos-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .polaroid {
+            width: 200px;
+            background: white;
+            padding: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+            position: relative;
+            transition: transform 0.4s ease;
+            animation: photoFadeIn 1.2s ease-out backwards;
+        }
+
+        .polaroid:nth-child(1) {
+            transform: rotate(-4deg);
+            animation-delay: 0.3s;
+        }
+
+        .polaroid:nth-child(2) {
+            transform: rotate(5deg);
+            animation-delay: 0.5s;
+        }
+
+        .polaroid:hover {
+            transform: rotate(0deg) scale(1.08) !important;
+            z-index: 2;
+        }
+
+        @keyframes photoFadeIn {
+            from { opacity: 0; transform: translateY(30px) rotate(0deg); }
+            to { opacity: 1; }
+        }
+
+        /* Tape corners */
+        .polaroid::before,
+        .polaroid::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 25px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .polaroid::before {
+            top: -8px;
+            left: 10px;
+            transform: rotate(-45deg);
+        }
+
+        .polaroid::after {
+            top: -8px;
+            right: 10px;
+            transform: rotate(45deg);
+        }
+
+        .polaroid-img {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #FFE5EC, #E8D5FF);
+            border-radius: 4px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: #8B4F76;
+            text-align: center;
+            padding: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .polaroid:first-child .polaroid-img {
+            box-shadow: 0 0 30px rgba(255, 143, 177, 0.5) inset;
+        }
+
+        .polaroid:last-child .polaroid-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.2) 100%);
+        }
+
+        .polaroid-caption {
+            text-align: center;
+            font-size: 13px;
+            color: #666;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+
+        /* Buttons Container */
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+            position: relative;
+            min-height: 100px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 18px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #81C784, #66BB6A);
+            color: white;
+            transform: scale(1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 40px rgba(129, 199, 132, 0.5);
+        }
+
+        .btn-yes:active {
+            animation: bouncePress 0.3s ease;
+        }
+
+        @keyframes bouncePress {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #FF8FB1, #FFB8D1);
+            color: white;
+            position: absolute;
+            transition: all 0.2s ease;
+            transform-origin: center center;
+        }
+
+        .tease-message {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: #FFB8D1;
+            opacity: 0;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .tease-message.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(-5px);
+        }
+
+        /* No Popup Overlay */
+        .no-popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .no-popup-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 245, 0.95));
+            padding: 50px;
+            border-radius: 25px;
+            text-align: center;
+            max-width: 450px;
+            animation: popupBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        @keyframes popupBounce {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .no-popup-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            color: #FF8FB1;
+            margin-bottom: 20px;
+        }
+
+        .no-popup-content .sad-image {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            background: linear-gradient(135deg, #FFE5EC, #FFD4E5);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            box-shadow: 0 10px 30px rgba(255, 143, 177, 0.3) inset;
+        }
+
+        .no-popup-content p {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .btn-try-again {
+            background: linear-gradient(135deg, #81C784, #66BB6A);
+            color: white;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(129, 199, 132, 0.3);
+        }
+
+        .btn-try-again:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 35px rgba(129, 199, 132, 0.5);
+        }
+
+        /* Celebration Overlay */
+        .celebration-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(45, 27, 46, 0.98), rgba(74, 45, 78, 0.98));
+            z-index: 1000;
+            animation: celebrationFade 0.5s ease-out;
+        }
+
+        @keyframes celebrationFade {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Flash Effect */
+        .flash-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.4), transparent);
+            opacity: 0;
+            pointer-events: none;
+            animation: flashEffect 0.4s ease-out;
+        }
+
+        @keyframes flashEffect {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes bassHit {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        /* Slideshow */
+        .slideshow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide {
+            position: absolute;
+            width: 70%;
+            max-width: 700px;
+            height: 65%;
+            max-height: 650px;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+        }
+
+        .slide.active {
+            opacity: 1;
+            animation: slideZoom 3.5s ease-out forwards;
+        }
+
+        @keyframes slideZoom {
+            from { transform: scale(1); }
+            to { transform: scale(1.08); }
+        }
+
+        .slide-img {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #FFE5EC, #E8D5FF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #8B4F76;
+            text-align: center;
+            padding: 40px;
+        }
+
+        /* Final Message */
+        .final-message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .final-message.show {
+            animation: finalMessageFade 2s ease-out forwards;
+        }
+
+        @keyframes finalMessageFade {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .final-message h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            color: #FFB8D1;
+            text-shadow: 0 0 40px rgba(255, 143, 177, 0.7),
+                         0 0 80px rgba(255, 143, 177, 0.5);
+            animation: textGlow 2.5s ease-in-out infinite;
+        }
+
+        @keyframes textGlow {
+            0%, 100% { 
+                text-shadow: 0 0 40px rgba(255, 143, 177, 0.7),
+                             0 0 80px rgba(255, 143, 177, 0.5);
+                transform: scale(1);
+            }
+            50% { 
+                text-shadow: 0 0 50px rgba(255, 143, 177, 0.9),
+                             0 0 100px rgba(255, 143, 177, 0.7);
+                transform: scale(1.03);
+            }
+        }
+
+        /* Celebration Hearts */
+        .celebration-heart {
+            position: absolute;
+            font-size: 30px;
+            pointer-events: none;
+            animation: celebrateFloat 5s ease-out forwards;
+        }
+
+        @keyframes celebrateFloat {
+            0% {
+                transform: translateY(0) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(-10vh) translateX(var(--drift)) scale(1);
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) translateX(calc(var(--drift) * 2)) scale(0.4);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .envelope {
+                width: 340px;
+                height: 280px;
+            }
+
+            .envelope-text h1 {
+                font-size: 28px;
+            }
+
+            .valentine-card {
+                padding: 35px 25px;
+            }
+
+            .card-header h1 {
+                font-size: 34px;
+            }
+
+            .polaroid {
+                width: 150px;
+            }
+
+            .polaroid-img {
+                height: 180px;
+            }
+
+            .btn {
+                padding: 16px 35px;
+                font-size: 18px;
+            }
+
+            .final-message h1 {
+                font-size: 38px;
+            }
+
+            .slide {
+                width: 85%;
+                height: 55%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="heart-container" id="backgroundHearts"></div>
+
+    <!-- Envelope Landing Page -->
+    <div class="envelope-container" id="envelopeContainer">
+        <div class="envelope" id="envelope" onclick="openEnvelope()">
+            <div class="envelope-back"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-text">
+                <div class="small-text">TO MY FAVORITE LANA THE BANANA</div>
+                <h1>A little<br>Appreciation to<br>My LAbobo 💖😘😘 </h1>
+                <div class="subtitle">Open this when you're ready.</div>
+                <div class="open-button">
+                    <span>OPEN</span>
+                </div>
+                <div class="hint-text">💌 Press to continue</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Valentine Card -->
+    <div class="valentine-card" id="valentineCard">
+        <div class="card-header">
+            <h1>Will you be my Valentine? 🥺👉👈</h1>
+            <p>I made this just for U ya hayatii 💌</p>
+        </div>
+
+        <div class="photos-container">
+            <div class="polaroid">
+                <div class="polaroid-img" style="background-image: url('photo1.JPG'); background-size: cover; background-position: center;"></div>
+                <div class="polaroid-caption">Special moment 1</div>
+            </div>
+            <div class="polaroid">
+                <div class="polaroid-img" style="background-image: url('photo2.jpg'); background-size: cover; background-position: center;"></div>
+                <div class="polaroid-caption">Special moment 2</div>
+            </div>
+        </div>
+
+        <div class="buttons-container" id="buttonsContainer">
+            <button class="btn btn-yes" id="btnYes" onclick="handleYes()">Yes 💗</button>
+            <button class="btn btn-no" id="btnNo" onclick="handleNoClick()">No 🙄</button>
+            <div class="tease-message" id="teaseMessage">Just press Yes already 😂</div>
+        </div>
+    </div>
+
+    <!-- No Popup -->
+    <div class="no-popup" id="noPopup">
+        <div class="no-popup-content">
+            <h2>NO??? 😭</h2>
+            <div class="sad-image">💔</div>
+            <p>Look what you did...</p>
+            <button class="btn-try-again" onclick="closeNoPopup()">Try again</button>
+        </div>
+    </div>
+
+    <!-- Celebration Overlay -->
+    <div class="celebration-overlay" id="celebrationOverlay">
+        <div class="slideshow-container" id="slideshowContainer">
+            <div class="slide" id="slide1">
+                <div class="slide-img" style="background-image: url('slide1.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+            <div class="slide" id="slide2">
+                <div class="slide-img" style="background-image: url('slide2.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+            <div class="slide" id="slide3">
+                <div class="slide-img" style="background-image: url('slide3.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+            <div class="slide" id="slide4">
+                <div class="slide-img" style="background-image: url('slide4.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+            <div class="slide" id="slide5">
+                <div class="slide-img" style="background-image: url('slide5.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+            <div class="slide" id="slide6">
+                <div class="slide-img" style="background-image: url('slide6.jpg'); background-size: cover; background-position: center;"></div>
+            </div>
+            <div class="slide" id="slide7">
+                <div class="slide-img" style="background-image: url('slide7.JPG'); background-size: cover; background-position: center;"></div>
+            </div>
+        </div>
+        <div class="final-message" id="finalMessage">
+            <h1>You're stuck with me now 💕</h1>
+        </div>
+    </div>
+
+    <script>
+        // Create background floating hearts
+        function createBackgroundHearts() {
+            const container = document.getElementById('backgroundHearts');
+            const hearts = ['💕', '💖', '💗', '💝'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.setProperty('--drift', (Math.random() - 0.5) * 150 + 'px');
+                heart.style.animationDelay = Math.random() * 3 + 's';
+                heart.style.fontSize = (Math.random() * 12 + 16) + 'px';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 8000);
+            }, 1200);
+        }
+
+        // Open envelope
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope');
+            const envelopeContainer = document.getElementById('envelopeContainer');
+            const valentineCard = document.getElementById('valentineCard');
+            
+            envelope.classList.add('opening');
+            
+            setTimeout(() => {
+                envelopeContainer.style.display = 'none';
+                valentineCard.style.display = 'block';
+            }, 600);
+        }
+
+        // Advanced No button escape behavior
+        let noButtonScale = 1;
+        let dodgeCount = 0;
+        let lastTextChange = 0;
+        const btnNo = document.getElementById('btnNo');
+        const btnYes = document.getElementById('btnYes');
+        const buttonsContainer = document.getElementById('buttonsContainer');
+        const teaseMessage = document.getElementById('teaseMessage');
+
+        const noButtonTexts = [
+            "Nice try 😌",
+            "Nope.",
+            "Be serious.",
+            "You thought.",
+            "Try harder 😭",
+            "Not happening 🙄",
+            "Really? 😒",
+            "Stop it 😤",
+            "habibtiii lock in"
+        ];
+
+        function moveNoButton() {
+            // Get viewport dimensions
+            const viewportWidth = window.innerWidth;
+            const viewportHeight = window.innerHeight;
+            const buttonRect = btnNo.getBoundingClientRect();
+            
+            // Calculate safe boundaries (keep button visible)
+            const margin = 20;
+            const maxX = viewportWidth - buttonRect.width - margin;
+            const maxY = viewportHeight - buttonRect.height - margin;
+            
+            // Generate random position anywhere on screen
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            const randomRotate = (Math.random() - 0.5) * 20;
+            const randomScale = 0.9 + Math.random() * 0.15;
+            
+            // Position relative to viewport instead of container
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+            btnNo.style.transform = `rotate(${randomRotate}deg) scale(${randomScale})`;
+            
+            // Change button text only every 800ms (slower)
+            const now = Date.now();
+            if (now - lastTextChange > 800) {
+                btnNo.textContent = noButtonTexts[Math.floor(Math.random() * noButtonTexts.length)];
+                lastTextChange = now;
+            }
+            
+            // Grow Yes button
+            dodgeCount++;
+            noButtonScale = Math.min(1 + (dodgeCount * 0.08), 1.5);
+            btnYes.style.transform = `scale(${noButtonScale})`;
+            
+            // Show tease message after 5 dodges
+            if (dodgeCount >= 5) {
+                teaseMessage.classList.add('show');
+            }
+        }
+
+        // Mouse and touch tracking for No button
+        function trackNoButton(e) {
+            const buttonRect = btnNo.getBoundingClientRect();
+            let clientX, clientY;
+            
+            if (e.type === 'touchmove') {
+                clientX = e.touches[0].clientX;
+                clientY = e.touches[0].clientY;
+            } else {
+                clientX = e.clientX;
+                clientY = e.clientY;
+            }
+            
+            const distance = Math.sqrt(
+                Math.pow(clientX - (buttonRect.left + buttonRect.width / 2), 2) +
+                Math.pow(clientY - (buttonRect.top + buttonRect.height / 2), 2)
+            );
+            
+            if (distance < 100) {
+                moveNoButton();
+            }
+        }
+
+        document.addEventListener('mousemove', trackNoButton);
+        document.addEventListener('touchmove', trackNoButton);
+
+        // Handle No click
+        function handleNoClick() {
+            document.getElementById('noPopup').style.display = 'flex';
+        }
+
+        function closeNoPopup() {
+            document.getElementById('noPopup').style.display = 'none';
+            // Reset everything
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = 'auto';
+            btnNo.style.top = 'auto';
+            btnNo.style.transform = 'translate(0, 0) rotate(0deg) scale(1)';
+            btnNo.textContent = 'No 🙄';
+            btnYes.style.transform = 'scale(1)';
+            noButtonScale = 1;
+            dodgeCount = 0;
+            lastTextChange = 0;
+            teaseMessage.classList.remove('show');
+        }
+
+        // Handle Yes click - CINEMATIC VERSION
+        function handleYes() {
+            const overlay = document.getElementById('celebrationOverlay');
+            
+            // Show celebration overlay
+            overlay.style.display = 'block';
+            
+            // Create flash effect
+            const flash = document.createElement('div');
+            flash.className = 'flash-overlay';
+            overlay.appendChild(flash);
+            
+            // Play Siuuu sound after delay
+            setTimeout(() => {
+                playSiuuuSound();
+            }, 300);
+            
+            // Start slideshow
+            setTimeout(() => {
+                document.getElementById('valentineCard').style.display = 'none';
+                startSlideshow();
+            }, 200);
+        }
+
+        // Play Siuuu sound
+        function playSiuuuSound() {
+            // Try to load suiii.mp3
+            const audio = new Audio('suiii.mp3');
+            audio.volume = 0.7;
+            audio.currentTime = 0;
+            audio.play().catch(err => {
+                console.log('Siuuu audio not found or failed to play');
+            });
+        }
+
+        // Slideshow
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function startSlideshow() {
+            // Create celebration hearts with ramp-up
+            createCelebrationHearts();
+            
+            function showSlide(index) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                if (index < totalSlides) {
+                    slides[index].classList.add('active');
+                }
+            }
+            
+            showSlide(0);
+            
+            const slideInterval = setInterval(() => {
+                currentSlide++;
+                if (currentSlide < totalSlides) {
+                    showSlide(currentSlide);
+                } else {
+                    clearInterval(slideInterval);
+                    showFinalMessage();
+                }
+            }, 3500);
+        }
+
+        function createCelebrationHearts() {
+            const overlay = document.getElementById('celebrationOverlay');
+            const hearts = ['💕', '💖', '💗', '💝', '💘', '❤️'];
+            let spawnDelay = 600;
+            let spawnCount = 0;
+            const maxSpawns = 50;
+            
+            function spawnHeart() {
+                if (spawnCount >= maxSpawns) return;
+                
+                const heart = document.createElement('div');
+                heart.className = 'celebration-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.bottom = '-50px';
+                heart.style.setProperty('--drift', (Math.random() - 0.5) * 300 + 'px');
+                heart.style.fontSize = (Math.random() * 20 + 25) + 'px';
+                overlay.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 5000);
+                
+                spawnCount++;
+                
+                // Ramp up: decrease delay for first 10 spawns
+                if (spawnCount < 10) {
+                    spawnDelay = Math.max(200, spawnDelay - 50);
+                }
+                
+                setTimeout(spawnHeart, spawnDelay);
+            }
+            
+            spawnHeart();
+        }
+
+        function showFinalMessage() {
+            setTimeout(() => {
+                document.getElementById('finalMessage').classList.add('show');
+                
+                // Continue hearts briefly for final message
+                const overlay = document.getElementById('celebrationOverlay');
+                const hearts = ['💕', '💖', '💗', '💝'];
+                
+                let extraCount = 0;
+                const extraHearts = setInterval(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'celebration-heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.bottom = '-50px';
+                    heart.style.setProperty('--drift', (Math.random() - 0.5) * 300 + 'px');
+                    heart.style.fontSize = (Math.random() * 20 + 25) + 'px';
+                    overlay.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 5000);
+                    
+                    extraCount++;
+                    if (extraCount >= 15) {
+                        clearInterval(extraHearts);
+                    }
+                }, 400);
+            }, 1000);
+        }
+
+        // Initialize
+        createBackgroundHearts();
+    </script>
+</body>
+</html>
